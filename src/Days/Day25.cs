@@ -1,6 +1,6 @@
 ﻿namespace AdventOfCode.Days;
 
-[Day(2024, 25)]
+[Day(2026, 25)]
 public class Day25 : BaseDay
 {
     public override string PartOne(string input)
