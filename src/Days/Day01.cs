@@ -5,45 +5,27 @@ public class Day01 : BaseDay
 {
     public override string PartOne(string input)
     {
-        var numbers = input.Integers().ToList();
         var dict = new Dictionary<int, int>();
+        input.Integers().ForEach(i => dict.SafeIncrement(i));
 
-        foreach (var id in numbers)
-        {
-            dict.SafeIncrement(id);
-        }
+        var result = dict.OrderByDescending(x => x.Value)
+                         .Take(3)
+                         .Select(x => x.Key)
+                         .Multiply();
 
-        var a = dict.OrderByDescending(x => x.Value).First().Key;
-        dict.Remove(a);
-
-        var b = dict.OrderByDescending(x => x.Value).First().Key;
-        dict.Remove(b);
-
-        var c = dict.OrderByDescending(x => x.Value).First().Key;
-        dict.Remove(c);
-
-        return (a * b * c).ToString();
+        return result.ToString();
     }
 
     public override string PartTwo(string input)
     {
-        var numbers = input.Integers().ToList();
         var dict = new Dictionary<int, int>();
+        input.Integers().ForEach(i => dict.SafeIncrement(i));
 
-        foreach (var id in numbers)
-        {
-            dict.SafeIncrement(id);
-        }
+        var result = dict.OrderBy(x => x.Value)
+                         .Take(3)
+                         .Select(x => x.Key)
+                         .Multiply();
 
-        var a = dict.OrderByDescending(x => x.Value).Last().Key;
-        dict.Remove(a);
-
-        var b = dict.OrderByDescending(x => x.Value).Last().Key;
-        dict.Remove(b);
-
-        var c = dict.OrderByDescending(x => x.Value).Last().Key;
-        dict.Remove(c);
-
-        return (a * b * c).ToString();
+        return result.ToString();
     }
 }
